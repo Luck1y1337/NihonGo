@@ -13,6 +13,16 @@ import { BookOpen, CalendarDays, Flame, GraduationCap } from "lucide-react";
 
 const PIE_COLORS = ["#6b7280", "#3b82f6", "#f59e0b", "#22c55e"];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
+};
+
 export function StatsPage() {
   const { t } = useTranslation();
   const { totalXp, studyDays, longestStreak } = useUserStore();
@@ -47,85 +57,110 @@ export function StatsPage() {
 
   const activeDays = studyDays.filter((d) => d.minutes > 0).length;
 
+  const statCards = [
+    { icon: GraduationCap, color: "text-blue-400", value: cardCounts.mastered, label: t("stats.totalWords"), gradient: "stat-gradient-review" },
+    { icon: BookOpen, color: "text-purple-400", value: cardCounts.total, label: "Total Cards", gradient: "stat-gradient-xp" },
+    { icon: CalendarDays, color: "text-green-400", value: activeDays, label: t("stats.daysActive"), gradient: "stat-gradient-study" },
+    { icon: Flame, color: "text-orange-400", value: longestStreak, label: t("stats.longestStreak"), gradient: "stat-gradient-fire" },
+  ];
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
       className="space-y-6"
     >
-      <h1 className="text-2xl md:text-3xl font-bold">{t("stats.title")}</h1>
+      <motion.h1 variants={itemVariants} className="text-2xl md:text-3xl font-bold">{t("stats.title")}</motion.h1>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card>
-          <div className="flex items-center gap-2 mb-1">
-            <GraduationCap size={18} className="text-blue-500" />
-            <span className="text-2xl font-bold">{cardCounts.mastered}</span>
-          </div>
-          <p className="text-xs text-text-muted">{t("stats.totalWords")}</p>
-        </Card>
-        <Card>
-          <div className="flex items-center gap-2 mb-1">
-            <BookOpen size={18} className="text-purple-500" />
-            <span className="text-2xl font-bold">{cardCounts.total}</span>
-          </div>
-          <p className="text-xs text-text-muted">Total Cards</p>
-        </Card>
-        <Card>
-          <div className="flex items-center gap-2 mb-1">
-            <CalendarDays size={18} className="text-green-500" />
-            <span className="text-2xl font-bold">{activeDays}</span>
-          </div>
-          <p className="text-xs text-text-muted">{t("stats.daysActive")}</p>
-        </Card>
-        <Card>
-          <div className="flex items-center gap-2 mb-1">
-            <Flame size={18} className="text-orange-500" />
-            <span className="text-2xl font-bold">{longestStreak}</span>
-          </div>
-          <p className="text-xs text-text-muted">{t("stats.longestStreak")}</p>
-        </Card>
-      </div>
+      <motion.div variants={itemVariants} className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        {statCards.map(({ icon: Icon, color, value, label, gradient }, i) => (
+          <motion.div
+            key={label}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: i * 0.08 }}
+          >
+            <Card gradient={gradient}>
+              <div className="flex items-center gap-2 mb-1">
+                <div className="p-1.5 rounded-lg bg-white/5">
+                  <Icon size={18} className={color} />
+                </div>
+                <span className="text-2xl font-bold">{value}</span>
+              </div>
+              <p className="text-[11px] text-text-muted">{label}</p>
+            </Card>
+          </motion.div>
+        ))}
+      </motion.div>
 
-      <Card>
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="font-semibold">{t("stats.xpOverTime")}</h3>
-          <div className="flex gap-1">
-            {([30, 90, 365] as const).map((r) => (
-              <button
-                key={r}
-                onClick={() => setXpRange(r)}
-                className={`px-2 py-1 rounded text-xs ${xpRange === r ? "bg-accent text-white" : "text-text-muted"}`}
-              >
-                {r}d
-              </button>
-            ))}
-          </div>
-        </div>
-        <ResponsiveContainer width="100%" height={200}>
-          <LineChart data={xpData}>
-            <XAxis dataKey="date" tick={{ fontSize: 10, fill: isDark ? "#6b6b73" : "#a0a0a8" }} interval="preserveStartEnd" />
-            <YAxis tick={{ fontSize: 10, fill: isDark ? "#6b6b73" : "#a0a0a8" }} />
-            <Tooltip contentStyle={{ backgroundColor: isDark ? "#1a1a1f" : "#fff", border: "none", borderRadius: 8 }} />
-            <Line type="monotone" dataKey="xp" stroke="#e63946" strokeWidth={2} dot={false} />
-          </LineChart>
-        </ResponsiveContainer>
-      </Card>
-
-      <div className="grid md:grid-cols-2 gap-4">
+      <motion.div variants={itemVariants}>
         <Card>
-          <h3 className="font-semibold mb-4">{t("stats.studyTime")}</h3>
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-semibold flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+              {t("stats.xpOverTime")}
+            </h3>
+            <div className="flex gap-1">
+              {([30, 90, 365] as const).map((r) => (
+                <button
+                  key={r}
+                  onClick={() => setXpRange(r)}
+                  className={`px-2.5 py-1 rounded-lg text-xs transition-all btn-press ${
+                    xpRange === r ? "bg-accent text-white" : "text-text-muted hover:text-text-secondary"
+                  }`}
+                >
+                  {r}d
+                </button>
+              ))}
+            </div>
+          </div>
+          <ResponsiveContainer width="100%" height={200}>
+            <LineChart data={xpData}>
+              <XAxis dataKey="date" tick={{ fontSize: 10, fill: isDark ? "#5c5c6e" : "#9898a8" }} interval="preserveStartEnd" />
+              <YAxis tick={{ fontSize: 10, fill: isDark ? "#5c5c6e" : "#9898a8" }} />
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: isDark ? "rgba(22,22,32,0.9)" : "rgba(255,255,255,0.9)",
+                  border: "1px solid rgba(255,255,255,0.06)",
+                  borderRadius: 12,
+                  backdropFilter: "blur(10px)",
+                }}
+              />
+              <Line type="monotone" dataKey="xp" stroke="#e63946" strokeWidth={2} dot={false} />
+            </LineChart>
+          </ResponsiveContainer>
+        </Card>
+      </motion.div>
+
+      <motion.div variants={itemVariants} className="grid md:grid-cols-2 gap-4">
+        <Card>
+          <h3 className="font-semibold mb-4 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-info" />
+            {t("stats.studyTime")}
+          </h3>
           <ResponsiveContainer width="100%" height={200}>
             <BarChart data={weekData}>
-              <XAxis dataKey="day" tick={{ fontSize: 11, fill: isDark ? "#6b6b73" : "#a0a0a8" }} />
-              <YAxis tick={{ fontSize: 10, fill: isDark ? "#6b6b73" : "#a0a0a8" }} />
-              <Tooltip contentStyle={{ backgroundColor: isDark ? "#1a1a1f" : "#fff", border: "none", borderRadius: 8 }} />
-              <Bar dataKey="minutes" fill="#e63946" radius={[4, 4, 0, 0]} />
+              <XAxis dataKey="day" tick={{ fontSize: 11, fill: isDark ? "#5c5c6e" : "#9898a8" }} />
+              <YAxis tick={{ fontSize: 10, fill: isDark ? "#5c5c6e" : "#9898a8" }} />
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: isDark ? "rgba(22,22,32,0.9)" : "rgba(255,255,255,0.9)",
+                  border: "1px solid rgba(255,255,255,0.06)",
+                  borderRadius: 12,
+                  backdropFilter: "blur(10px)",
+                }}
+              />
+              <Bar dataKey="minutes" fill="#e63946" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </Card>
 
         <Card>
-          <h3 className="font-semibold mb-4">{t("stats.cardsByStatus")}</h3>
+          <h3 className="font-semibold mb-4 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-success" />
+            {t("stats.cardsByStatus")}
+          </h3>
           {pieData.length > 0 ? (
             <ResponsiveContainer width="100%" height={200}>
               <PieChart>
@@ -147,17 +182,22 @@ export function StatsPage() {
               </PieChart>
             </ResponsiveContainer>
           ) : (
-            <div className="h-[200px] flex items-center justify-center text-text-muted text-sm">
+            <div className="h-50 flex items-center justify-center text-text-muted text-sm">
               No cards yet. Add some from Kanji or Vocabulary pages.
             </div>
           )}
         </Card>
-      </div>
+      </motion.div>
 
-      <Card>
-        <h3 className="font-semibold mb-2">Total XP</h3>
-        <p className="text-3xl font-bold text-accent">{totalXp} XP</p>
-      </Card>
+      <motion.div variants={itemVariants}>
+        <Card glow>
+          <h3 className="font-semibold mb-2 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-warning" />
+            Total XP
+          </h3>
+          <p className="text-4xl font-bold text-gradient">{totalXp} XP</p>
+        </Card>
+      </motion.div>
     </motion.div>
   );
 }

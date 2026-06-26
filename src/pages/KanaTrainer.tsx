@@ -7,6 +7,16 @@ import { Modal } from "../components/Modal";
 import { hiragana, katakana, type KanaChar } from "../data/kana";
 import { useUserStore } from "../store/useUserStore";
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.02 } },
+};
+
+const charVariants = {
+  hidden: { opacity: 0, scale: 0.8 },
+  visible: { opacity: 1, scale: 1 },
+};
+
 export function KanaTrainer() {
   const { t } = useTranslation();
   const [tab, setTab] = useState<"hiragana" | "katakana">("hiragana");
@@ -66,26 +76,35 @@ export function KanaTrainer() {
 
   const renderGrid = (chars: KanaChar[], label: string) => (
     <div className="mb-6">
-      <h3 className="text-sm font-medium text-text-muted mb-2">{label}</h3>
-      <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-1.5">
+      <h3 className="text-xs font-semibold text-text-muted mb-2 uppercase tracking-wider">{label}</h3>
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-1.5"
+      >
         {chars.map((k) => (
-          <button
+          <motion.button
             key={k.char}
+            variants={charVariants}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.95 }}
             onClick={() => {
               setSelected(k);
               speak(k.char);
             }}
-            className={`aspect-square flex flex-col items-center justify-center rounded-xl text-lg font-jp transition-all hover:scale-105 ${
+            className={`aspect-square flex flex-col items-center justify-center rounded-xl font-jp transition-all duration-200 ${
               isMastered(k.char)
-                ? "bg-green-500/20 text-green-400 border border-green-500/30"
-                : "bg-bg-card hover:bg-bg-card-hover border border-border"
+                ? "bg-green-500/15 text-green-400 border border-green-500/20 glow-accent-sm"
+                : "glass hover:bg-white/8"
             }`}
+            style={isMastered(k.char) ? { boxShadow: "0 0 10px rgba(34,197,94,0.1)" } : undefined}
           >
             <span className="text-base md:text-lg">{k.char}</span>
             <span className="text-[9px] text-text-muted">{k.romaji}</span>
-          </button>
+          </motion.button>
         ))}
-      </div>
+      </motion.div>
     </div>
   );
 
@@ -102,8 +121,10 @@ export function KanaTrainer() {
           <button
             key={type}
             onClick={() => setTab(type)}
-            className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
-              tab === type ? "bg-accent text-white" : "bg-bg-card text-text-secondary hover:bg-bg-card-hover"
+            className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 btn-press ${
+              tab === type
+                ? "bg-accent text-white glow-accent-sm"
+                : "glass text-text-secondary hover:text-text-primary"
             }`}
           >
             {t(`kana.${type}`)}
@@ -111,8 +132,10 @@ export function KanaTrainer() {
         ))}
         <button
           onClick={() => setQuizMode(!quizMode)}
-          className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ml-auto ${
-            quizMode ? "bg-accent text-white" : "bg-bg-card text-text-secondary hover:bg-bg-card-hover"
+          className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ml-auto btn-press ${
+            quizMode
+              ? "bg-accent text-white glow-accent-sm"
+              : "glass text-text-secondary hover:text-text-primary"
           }`}
         >
           {t("kana.quiz")}
@@ -123,14 +146,21 @@ export function KanaTrainer() {
         {quizMode ? (
           <motion.div
             key="quiz"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
           >
             <Card className="text-center py-12">
               {quizKana && (
                 <>
-                  <p className="text-6xl font-jp mb-6">{quizKana.char}</p>
+                  <motion.p
+                    key={quizKana.char}
+                    initial={{ scale: 0.5, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    className="text-7xl font-jp mb-6 text-gradient"
+                  >
+                    {quizKana.char}
+                  </motion.p>
                   <p className="text-sm text-text-muted mb-4">{t("kana.typeRomaji")}</p>
                   <div className="flex items-center justify-center gap-3">
                     <input
@@ -138,28 +168,31 @@ export function KanaTrainer() {
                       value={quizInput}
                       onChange={(e) => setQuizInput(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && checkAnswer()}
-                      className="w-32 px-4 py-2 rounded-xl bg-bg-primary border border-border text-center text-lg focus:outline-none focus:border-accent"
+                      className="w-32 px-4 py-2.5 rounded-xl glass text-center text-lg focus:ring-2 focus:ring-accent/30"
                       autoComplete="off"
                     />
                     <button
                       onClick={checkAnswer}
-                      className="px-4 py-2 rounded-xl bg-accent text-white text-sm font-medium"
+                      className="px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-medium btn-press hover:bg-accent-light transition-colors"
                     >
                       Check
                     </button>
                   </div>
-                  {quizResult && (
-                    <motion.div
-                      initial={{ scale: 0.8, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      className={`mt-4 flex items-center justify-center gap-2 text-lg font-medium ${
-                        quizResult === "correct" ? "text-green-500" : "text-red-500"
-                      }`}
-                    >
-                      {quizResult === "correct" ? <Check /> : <X />}
-                      {quizResult === "correct" ? t("kana.correct") : `${t("kana.incorrect")} → ${quizKana.romaji}`}
-                    </motion.div>
-                  )}
+                  <AnimatePresence>
+                    {quizResult && (
+                      <motion.div
+                        initial={{ scale: 0.5, opacity: 0, y: 10 }}
+                        animate={{ scale: 1, opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                        className={`mt-4 flex items-center justify-center gap-2 text-lg font-semibold ${
+                          quizResult === "correct" ? "text-green-400" : "text-red-400"
+                        }`}
+                      >
+                        {quizResult === "correct" ? <Check /> : <X />}
+                        {quizResult === "correct" ? t("kana.correct") : `${t("kana.incorrect")} → ${quizKana.romaji}`}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </>
               )}
             </Card>
@@ -177,11 +210,11 @@ export function KanaTrainer() {
       <Modal open={!!selected} onClose={() => setSelected(null)} title={selected?.char}>
         {selected && (
           <div className="text-center space-y-4">
-            <p className="text-6xl font-jp">{selected.char}</p>
+            <p className="text-6xl font-jp text-gradient">{selected.char}</p>
             <p className="text-xl font-medium">{selected.romaji}</p>
             <button
               onClick={() => speak(selected.char)}
-              className="mx-auto flex items-center gap-2 px-4 py-2 rounded-xl bg-accent/10 text-accent hover:bg-accent/20 transition-colors"
+              className="mx-auto flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent/10 text-accent hover:bg-accent/20 transition-all btn-press"
             >
               <Volume2 size={18} /> Listen
             </button>

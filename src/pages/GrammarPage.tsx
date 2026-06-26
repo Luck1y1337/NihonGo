@@ -1,11 +1,21 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronRight, Check, X } from "lucide-react";
+import { ChevronRight, Check, X, ArrowLeft } from "lucide-react";
 import { Card } from "../components/Card";
 import Markdown from "react-markdown";
 import { grammarLessons, type GrammarLesson } from "../data/grammarLessons";
 import { useUserStore } from "../store/useUserStore";
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.04 } },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, x: -10 },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.3 } },
+};
 
 export function GrammarPage() {
   const { t } = useTranslation();
@@ -54,100 +64,125 @@ export function GrammarPage() {
 
       <AnimatePresence mode="wait">
         {selected ? (
-          <motion.div key="lesson" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <motion.div
+            key="lesson"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            transition={{ duration: 0.3 }}
+          >
             <button
               onClick={() => { setSelected(null); setQuizActive(false); }}
-              className="text-sm text-accent hover:underline mb-4 block"
+              className="flex items-center gap-1.5 text-sm text-accent hover:underline mb-4 btn-press"
             >
-              ← {t("common.back")}
+              <ArrowLeft size={14} /> {t("common.back")}
             </button>
 
             {quizActive ? (
               <Card>
                 {quizIdx < selected.quiz.length ? (
-                  <div className="space-y-4">
-                    <p className="text-sm text-text-muted">
+                  <motion.div
+                    key={quizIdx}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="space-y-4"
+                  >
+                    <p className="text-xs text-text-muted">
                       {t("quiz.question", { current: quizIdx + 1, total: selected.quiz.length })}
                     </p>
                     <p className="font-medium text-lg">{selected.quiz[quizIdx].question}</p>
                     <div className="space-y-2">
                       {selected.quiz[quizIdx].options.map((opt, i) => (
-                        <button
+                        <motion.button
                           key={i}
+                          whileTap={{ scale: 0.98 }}
                           onClick={() => handleAnswer(i)}
-                          className={`w-full text-left p-3 rounded-xl transition-colors border ${
+                          className={`w-full text-left p-3.5 rounded-xl transition-all duration-200 border btn-press ${
                             quizAnswer === null
-                              ? "border-border hover:bg-bg-card-hover"
+                              ? "glass hover:bg-white/6"
                               : i === selected.quiz[quizIdx].correct
-                                ? "border-green-500 bg-green-500/10"
+                                ? "border-green-500/50 bg-green-500/10"
                                 : i === quizAnswer
-                                  ? "border-red-500 bg-red-500/10"
-                                  : "border-border opacity-50"
+                                  ? "border-red-500/50 bg-red-500/10"
+                                  : "glass opacity-40"
                           }`}
                         >
                           <div className="flex items-center gap-2">
-                            {quizAnswer !== null && i === selected.quiz[quizIdx].correct && <Check size={16} className="text-green-500" />}
-                            {quizAnswer !== null && i === quizAnswer && i !== selected.quiz[quizIdx].correct && <X size={16} className="text-red-500" />}
+                            {quizAnswer !== null && i === selected.quiz[quizIdx].correct && <Check size={16} className="text-green-400" />}
+                            {quizAnswer !== null && i === quizAnswer && i !== selected.quiz[quizIdx].correct && <X size={16} className="text-red-400" />}
                             <span className="text-sm">{opt}</span>
                           </div>
-                        </button>
+                        </motion.button>
                       ))}
                     </div>
                     {quizAnswer !== null && (
-                      <button
+                      <motion.button
+                        initial={{ opacity: 0, y: 5 }}
+                        animate={{ opacity: 1, y: 0 }}
                         onClick={handleNext}
-                        className="px-4 py-2 rounded-xl bg-accent text-white text-sm font-medium"
+                        className="px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-medium btn-press hover:bg-accent-light transition-colors"
                       >
                         {quizIdx + 1 < selected.quiz.length ? t("common.next") : "Finish"}
-                      </button>
+                      </motion.button>
                     )}
-                  </div>
+                  </motion.div>
                 ) : null}
               </Card>
             ) : (
               <>
                 {!quizActive && quizScore > 0 && (
-                  <Card className="mb-4 text-center">
-                    <p className="text-lg font-bold">Quiz Complete!</p>
-                    <p className="text-text-secondary">
-                      {quizScore} / {selected.quiz.length} correct
-                    </p>
-                  </Card>
+                  <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
+                    <Card className="mb-4 text-center" glow>
+                      <p className="text-lg font-bold">Quiz Complete!</p>
+                      <p className="text-text-secondary">
+                        {quizScore} / {selected.quiz.length} correct
+                      </p>
+                    </Card>
+                  </motion.div>
                 )}
                 <Card>
                   <div className={`prose prose-sm max-w-none ${isDark ? "prose-invert" : ""}`}>
                     <Markdown>{selected.content}</Markdown>
                   </div>
                 </Card>
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={handleStartQuiz}
-                  className="mt-4 px-6 py-2.5 rounded-xl bg-accent text-white font-medium text-sm"
+                  className="mt-4 px-6 py-2.5 rounded-xl bg-accent text-white font-medium text-sm btn-press hover:bg-accent-light transition-colors glow-accent-sm"
                 >
                   Take Quiz ({selected.quiz.length} questions)
-                </button>
+                </motion.button>
               </>
             )}
           </motion.div>
         ) : (
-          <motion.div key="list" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <motion.div
+            key="list"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            exit={{ opacity: 0 }}
+          >
             <div className="space-y-2">
               {grammarLessons.map((lesson, i) => (
-                <Card
-                  key={lesson.id}
-                  onClick={() => setSelected(lesson)}
-                  className="flex items-center justify-between cursor-pointer"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-full bg-accent/10 text-accent text-sm font-bold flex items-center justify-center">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="font-medium text-sm">{lesson.title}</p>
-                      <p className="text-xs text-text-muted">{lesson.jlpt}</p>
+                <motion.div key={lesson.id} variants={itemVariants}>
+                  <Card
+                    onClick={() => setSelected(lesson)}
+                    className="flex items-center justify-between cursor-pointer group"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="w-9 h-9 rounded-xl bg-accent/10 text-accent text-sm font-bold flex items-center justify-center">
+                        {i + 1}
+                      </span>
+                      <div>
+                        <p className="font-medium text-sm group-hover:text-accent transition-colors">{lesson.title}</p>
+                        <p className="text-xs text-text-muted">{lesson.jlpt}</p>
+                      </div>
                     </div>
-                  </div>
-                  <ChevronRight size={16} className="text-text-muted" />
-                </Card>
+                    <ChevronRight size={16} className="text-text-muted group-hover:text-accent group-hover:translate-x-1 transition-all" />
+                  </Card>
+                </motion.div>
               ))}
             </div>
           </motion.div>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
-import { BookOpen } from "lucide-react";
+import { BookOpen, Check } from "lucide-react";
 import { Card } from "../components/Card";
 import { useSrsStore } from "../store/useSrsStore";
 import { useUserStore } from "../store/useUserStore";
@@ -18,7 +18,6 @@ type VocabWord = {
 };
 
 const allVocab = vocabN5 as VocabWord[];
-
 const topics = [...new Set(allVocab.map((w) => w.topic))];
 
 const topicLabels: Record<string, string> = {
@@ -30,6 +29,16 @@ const topicLabels: Record<string, string> = {
   time: "Time & Seasons",
   numbers: "Numbers",
   tech: "Tech & IT",
+};
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.03 } },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, x: -10 },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.3 } },
 };
 
 export function VocabPage() {
@@ -66,8 +75,10 @@ export function VocabPage() {
       <div className="flex flex-wrap gap-2">
         <button
           onClick={() => setSelectedTopic(null)}
-          className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
-            !selectedTopic ? "bg-accent text-white" : "bg-bg-card text-text-secondary hover:bg-bg-card-hover"
+          className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all duration-200 btn-press ${
+            !selectedTopic
+              ? "bg-accent text-white glow-accent-sm"
+              : "glass text-text-secondary hover:text-text-primary"
           }`}
         >
           All ({allVocab.length})
@@ -76,10 +87,10 @@ export function VocabPage() {
           <button
             key={topic}
             onClick={() => setSelectedTopic(topic)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all duration-200 btn-press ${
               selectedTopic === topic
-                ? "bg-accent text-white"
-                : "bg-bg-card text-text-secondary hover:bg-bg-card-hover"
+                ? "bg-accent text-white glow-accent-sm"
+                : "glass text-text-secondary hover:text-text-primary"
             }`}
           >
             {topicLabels[topic] ?? topic} ({allVocab.filter((w) => w.topic === topic).length})
@@ -88,42 +99,52 @@ export function VocabPage() {
       </div>
 
       {selectedTopic && (
-        <button
+        <motion.button
+          initial={{ opacity: 0, y: -5 }}
+          animate={{ opacity: 1, y: 0 }}
           onClick={() => handleStudyDeck(selectedTopic)}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all btn-press ${
             addedDecks.has(selectedTopic)
-              ? "bg-green-500/20 text-green-400"
-              : "bg-accent text-white hover:bg-accent-light"
+              ? "bg-green-500/15 text-green-400"
+              : "bg-accent text-white hover:bg-accent-light glow-accent-sm"
           }`}
         >
-          <BookOpen size={16} />
+          {addedDecks.has(selectedTopic) ? <Check size={16} /> : <BookOpen size={16} />}
           {addedDecks.has(selectedTopic) ? "Added to SRS" : t("vocab.studyDeck")}
-        </button>
+        </motion.button>
       )}
 
-      <div className="space-y-2">
+      <motion.div
+        key={selectedTopic ?? "all"}
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="space-y-2"
+      >
         {filtered.map((word, i) => (
-          <Card key={`${word.kana}-${i}`} className="flex items-center gap-4">
-            <div className="text-2xl font-jp w-20 shrink-0 text-center">
-              {word.kanji || word.kana}
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-baseline gap-2">
-                {word.kanji && <span className="text-sm font-jp text-text-secondary">{word.kana}</span>}
-                <span className="text-xs text-text-muted">{word.romaji}</span>
+          <motion.div key={`${word.kana}-${i}`} variants={itemVariants}>
+            <Card className="flex items-center gap-4">
+              <div className="text-2xl font-jp w-20 shrink-0 text-center text-gradient font-medium">
+                {word.kanji || word.kana}
               </div>
-              <p className="text-sm mt-0.5">
-                {lang === "ru" ? word.meaning.ru : word.meaning.en}
-              </p>
-              {word.example && (
-                <p className="text-xs text-text-muted mt-1 font-jp">
-                  {word.example.jp}
+              <div className="flex-1 min-w-0">
+                <div className="flex items-baseline gap-2">
+                  {word.kanji && <span className="text-sm font-jp text-text-secondary">{word.kana}</span>}
+                  <span className="text-xs text-text-muted">{word.romaji}</span>
+                </div>
+                <p className="text-sm mt-0.5">
+                  {lang === "ru" ? word.meaning.ru : word.meaning.en}
                 </p>
-              )}
-            </div>
-          </Card>
+                {word.example && (
+                  <p className="text-xs text-text-muted mt-1 font-jp">
+                    {word.example.jp}
+                  </p>
+                )}
+              </div>
+            </Card>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </motion.div>
   );
 }

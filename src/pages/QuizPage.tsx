@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, X, Timer, Zap } from "lucide-react";
+import { Check, X, Timer, Zap, Trophy } from "lucide-react";
 import { Card } from "../components/Card";
 import { useUserStore } from "../store/useUserStore";
 import { hiragana, katakana } from "../data/kana";
@@ -149,55 +149,75 @@ export function QuizPage() {
         <h1 className="text-2xl md:text-3xl font-bold">{t("quiz.title")}</h1>
 
         {isFinished && (
-          <Card className="text-center py-8">
-            <p className="text-2xl font-bold mb-4">
-              {score}/{questions.length}
-            </p>
-            <div className="grid grid-cols-3 gap-4 text-sm">
-              <div>
-                <p className="text-text-muted">{t("quiz.accuracy")}</p>
-                <p className="text-lg font-bold">{accuracy}%</p>
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
+            <Card className="text-center py-8" glow>
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", damping: 12 }}
+              >
+                <Trophy size={40} className="mx-auto text-yellow-400 mb-3" />
+              </motion.div>
+              <p className="text-3xl font-bold mb-4 text-gradient">
+                {score}/{questions.length}
+              </p>
+              <div className="grid grid-cols-3 gap-4 text-sm max-w-sm mx-auto">
+                <div className="p-3 rounded-xl bg-white/5">
+                  <p className="text-text-muted text-xs">{t("quiz.accuracy")}</p>
+                  <p className="text-lg font-bold mt-0.5">{accuracy}%</p>
+                </div>
+                <div className="p-3 rounded-xl bg-white/5">
+                  <p className="text-text-muted text-xs">{t("quiz.timeTaken")}</p>
+                  <p className="text-lg font-bold flex items-center justify-center gap-1 mt-0.5">
+                    <Timer size={14} /> {timeTaken}s
+                  </p>
+                </div>
+                <div className="p-3 rounded-xl bg-white/5">
+                  <p className="text-text-muted text-xs">{t("quiz.xpEarned")}</p>
+                  <p className="text-lg font-bold flex items-center justify-center gap-1 text-yellow-400 mt-0.5">
+                    <Zap size={14} /> +{score * XP_REWARDS.quizCorrect + XP_REWARDS.quizComplete}
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="text-text-muted">{t("quiz.timeTaken")}</p>
-                <p className="text-lg font-bold flex items-center justify-center gap-1">
-                  <Timer size={14} /> {timeTaken}s
-                </p>
-              </div>
-              <div>
-                <p className="text-text-muted">{t("quiz.xpEarned")}</p>
-                <p className="text-lg font-bold flex items-center justify-center gap-1 text-yellow-500">
-                  <Zap size={14} /> +{score * XP_REWARDS.quizCorrect + XP_REWARDS.quizComplete}
-                </p>
-              </div>
-            </div>
-          </Card>
+            </Card>
+          </motion.div>
         )}
 
         <Card>
-          <h3 className="font-semibold mb-4">Quiz Mode</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
+          <h3 className="font-semibold mb-4 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+            Quiz Mode
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6">
             {modes.map((m) => (
-              <button
+              <motion.button
                 key={m.key}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => setMode(m.key)}
-                className={`p-3 rounded-xl text-sm text-left transition-colors border ${
-                  mode === m.key ? "border-accent bg-accent/10 text-accent" : "border-border hover:bg-bg-card-hover"
+                className={`p-3.5 rounded-xl text-sm text-left transition-all duration-200 btn-press ${
+                  mode === m.key
+                    ? "bg-accent/10 text-accent border border-accent/30 glow-accent-sm"
+                    : "glass hover:bg-white/5"
                 }`}
               >
                 {t(m.label)}
-              </button>
+              </motion.button>
             ))}
           </div>
 
-          <h3 className="font-semibold mb-3">Questions</h3>
+          <h3 className="font-semibold mb-3 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-info" />
+            Questions
+          </h3>
           <div className="flex gap-2 mb-6">
             {sessionLengths.map((n) => (
               <button
                 key={n}
                 onClick={() => setSessionLength(n)}
-                className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
-                  sessionLength === n ? "bg-accent text-white" : "bg-bg-card-hover text-text-secondary"
+                className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 btn-press ${
+                  sessionLength === n
+                    ? "bg-accent text-white glow-accent-sm"
+                    : "glass text-text-secondary"
                 }`}
               >
                 {n}
@@ -205,12 +225,14 @@ export function QuizPage() {
             ))}
           </div>
 
-          <button
+          <motion.button
+            whileHover={{ scale: 1.01 }}
+            whileTap={{ scale: 0.98 }}
             onClick={handleStart}
-            className="w-full py-3 rounded-xl bg-accent text-white font-medium"
+            className="w-full py-3.5 rounded-xl bg-accent text-white font-semibold transition-all glow-accent-sm hover:bg-accent-light"
           >
             {isFinished ? t("quiz.tryAgain") : t("quiz.start")}
-          </button>
+          </motion.button>
         </Card>
       </motion.div>
     );
@@ -224,27 +246,36 @@ export function QuizPage() {
     >
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">{t("quiz.title")}</h1>
-        <span className="text-sm text-text-muted">
+        <span className="text-sm text-text-muted px-3 py-1 rounded-lg glass">
           {t("quiz.question", { current: currentIdx + 1, total: questions.length })}
         </span>
       </div>
 
-      <div className="w-full h-1.5 bg-border rounded-full overflow-hidden">
+      <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
         <motion.div
-          className="h-full bg-accent rounded-full"
+          className="h-full bg-linear-to-r from-accent to-accent-light rounded-full shimmer"
           animate={{ width: `${((currentIdx + 1) / questions.length) * 100}%` }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
         />
       </div>
 
       <AnimatePresence mode="wait">
         <motion.div
           key={currentIdx}
-          initial={{ opacity: 0, x: 20 }}
+          initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -20 }}
+          exit={{ opacity: 0, x: -30 }}
+          transition={{ duration: 0.3 }}
         >
           <Card className="text-center py-8">
-            <p className="text-4xl md:text-5xl font-jp mb-8">{currentQ.prompt}</p>
+            <motion.p
+              key={`prompt-${currentIdx}`}
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              className="text-4xl md:text-5xl font-jp mb-8 text-gradient"
+            >
+              {currentQ.prompt}
+            </motion.p>
 
             {currentQ.isTyping ? (
               <div className="flex items-center justify-center gap-3">
@@ -254,15 +285,15 @@ export function QuizPage() {
                   onChange={(e) => setTypingInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && (answer === null ? handleTypingSubmit() : handleNext())}
                   disabled={answer !== null}
-                  className="w-40 px-4 py-2 rounded-xl bg-bg-primary border border-border text-center text-lg focus:outline-none focus:border-accent disabled:opacity-50"
+                  className="w-40 px-4 py-2.5 rounded-xl glass text-center text-lg disabled:opacity-50"
                   autoComplete="off"
                 />
                 {answer === null ? (
-                  <button onClick={handleTypingSubmit} className="px-4 py-2 rounded-xl bg-accent text-white text-sm">
+                  <button onClick={handleTypingSubmit} className="px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-medium btn-press hover:bg-accent-light transition-colors">
                     Check
                   </button>
                 ) : (
-                  <button onClick={handleNext} className="px-4 py-2 rounded-xl bg-accent text-white text-sm">
+                  <button onClick={handleNext} className="px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-medium btn-press hover:bg-accent-light transition-colors">
                     {t("common.next")}
                   </button>
                 )}
@@ -270,44 +301,47 @@ export function QuizPage() {
             ) : (
               <div className="grid grid-cols-2 gap-3 max-w-md mx-auto">
                 {currentQ.options?.map((opt) => (
-                  <button
+                  <motion.button
                     key={opt}
+                    whileTap={{ scale: 0.97 }}
                     onClick={() => handleAnswer(opt)}
-                    className={`p-3 rounded-xl text-sm transition-colors border ${
+                    className={`p-3.5 rounded-xl text-sm transition-all duration-200 btn-press ${
                       answer === null
-                        ? "border-border hover:bg-bg-card-hover"
+                        ? "glass hover:bg-white/8"
                         : opt.toLowerCase() === currentQ.answer.toLowerCase()
-                          ? "border-green-500 bg-green-500/10"
+                          ? "border border-green-500/50 bg-green-500/10"
                           : opt === answer
-                            ? "border-red-500 bg-red-500/10"
-                            : "border-border opacity-50"
+                            ? "border border-red-500/50 bg-red-500/10"
+                            : "glass opacity-40"
                     }`}
                   >
                     <div className="flex items-center justify-center gap-2">
-                      {answer !== null && opt.toLowerCase() === currentQ.answer.toLowerCase() && <Check size={14} className="text-green-500" />}
-                      {answer !== null && opt === answer && opt.toLowerCase() !== currentQ.answer.toLowerCase() && <X size={14} className="text-red-500" />}
+                      {answer !== null && opt.toLowerCase() === currentQ.answer.toLowerCase() && <Check size={14} className="text-green-400" />}
+                      {answer !== null && opt === answer && opt.toLowerCase() !== currentQ.answer.toLowerCase() && <X size={14} className="text-red-400" />}
                       <span className="font-jp">{opt}</span>
                     </div>
-                  </button>
+                  </motion.button>
                 ))}
               </div>
             )}
 
             {answer !== null && !currentQ.isTyping && (
-              <button
+              <motion.button
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
                 onClick={handleNext}
-                className="mt-6 px-6 py-2 rounded-xl bg-accent text-white text-sm font-medium"
+                className="mt-6 px-6 py-2.5 rounded-xl bg-accent text-white text-sm font-semibold btn-press hover:bg-accent-light transition-colors glow-accent-sm"
               >
                 {currentIdx + 1 < questions.length ? t("common.next") : "Finish"}
-              </button>
+              </motion.button>
             )}
 
             {answer !== null && currentQ.isTyping && (
               <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className={`mt-4 font-medium ${
-                  typingInput.trim().toLowerCase() === currentQ.answer.toLowerCase() ? "text-green-500" : "text-red-500"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className={`mt-4 font-semibold ${
+                  typingInput.trim().toLowerCase() === currentQ.answer.toLowerCase() ? "text-green-400" : "text-red-400"
                 }`}
               >
                 {typingInput.trim().toLowerCase() === currentQ.answer.toLowerCase()

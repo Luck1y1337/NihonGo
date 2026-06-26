@@ -12,13 +12,15 @@ const phases: Array<{
   titleKey: string;
   descKey: string;
   color: string;
+  gradient: string;
   milestones: Milestone[];
 }> = [
   {
     key: "phase1",
     titleKey: "roadmap.phase1",
     descKey: "roadmap.phase1Desc",
-    color: "border-green-500",
+    color: "border-l-green-500",
+    gradient: "from-green-500/10 to-transparent",
     milestones: [
       { id: "p1-hiragana", label: "Learn all Hiragana (46 basic characters)" },
       { id: "p1-katakana", label: "Learn all Katakana (46 basic characters)" },
@@ -34,7 +36,8 @@ const phases: Array<{
     key: "phase2",
     titleKey: "roadmap.phase2",
     descKey: "roadmap.phase2Desc",
-    color: "border-blue-500",
+    color: "border-l-blue-500",
+    gradient: "from-blue-500/10 to-transparent",
     milestones: [
       { id: "p2-kanji100", label: "Learn 100 N5 kanji" },
       { id: "p2-vocab800", label: "Build vocabulary to 800 words" },
@@ -52,7 +55,8 @@ const phases: Array<{
     key: "phase3",
     titleKey: "roadmap.phase3",
     descKey: "roadmap.phase3Desc",
-    color: "border-yellow-500",
+    color: "border-l-yellow-500",
+    gradient: "from-yellow-500/10 to-transparent",
     milestones: [
       { id: "p3-kanji300", label: "Learn 300 kanji (N5 + N4)" },
       { id: "p3-vocab1500", label: "Build vocabulary to 1,500 words" },
@@ -69,7 +73,8 @@ const phases: Array<{
     key: "phase4",
     titleKey: "roadmap.phase4",
     descKey: "roadmap.phase4Desc",
-    color: "border-red-500",
+    color: "border-l-red-500",
+    gradient: "from-red-500/10 to-transparent",
     milestones: [
       { id: "p4-kanji1000", label: "Learn 1,000 kanji (through N2)" },
       { id: "p4-vocab6000", label: "Build vocabulary to 6,000 words" },
@@ -85,6 +90,16 @@ const phases: Array<{
   },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.12 } },
+};
+
+const phaseVariants = {
+  hidden: { opacity: 0, x: -20 },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: "easeOut" } },
+};
+
 export function Roadmap() {
   const { t } = useTranslation();
   const { roadmapChecks, toggleRoadmapCheck } = useUserStore();
@@ -98,62 +113,75 @@ export function Roadmap() {
       <h1 className="text-2xl md:text-3xl font-bold">{t("roadmap.title")}</h1>
 
       <div className="relative">
-        <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-border hidden md:block" />
+        <div className="absolute left-6 top-0 bottom-0 w-px bg-linear-to-b from-green-500/30 via-blue-500/30 to-red-500/30 hidden md:block" />
 
-        <div className="space-y-8">
-          {phases.map((phase, idx) => {
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="space-y-6"
+        >
+          {phases.map((phase) => {
             const checked = phase.milestones.filter((m) => roadmapChecks[m.id]);
             const pct = (checked.length / phase.milestones.length) * 100;
+            const isComplete = pct === 100;
 
             return (
-              <motion.div
-                key={phase.key}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: idx * 0.1 }}
-              >
-                <Card className={`md:ml-12 border-l-4 ${phase.color}`}>
+              <motion.div key={phase.key} variants={phaseVariants}>
+                <Card
+                  className={`md:ml-12 border-l-4 ${phase.color} bg-linear-to-r ${phase.gradient}`}
+                  glow={isComplete}
+                >
                   <div className="flex items-start justify-between mb-3">
                     <div>
                       <h2 className="text-lg font-bold">{t(phase.titleKey)}</h2>
-                      <p className="text-sm text-text-secondary">
-                        {t(phase.descKey)}
-                      </p>
+                      <p className="text-sm text-text-secondary">{t(phase.descKey)}</p>
                     </div>
-                    <span className="text-sm font-medium text-accent">
+                    <span className={`text-sm font-bold px-2.5 py-1 rounded-lg ${
+                      isComplete
+                        ? "bg-green-500/15 text-green-400"
+                        : "bg-accent/10 text-accent"
+                    }`}>
                       {Math.round(pct)}%
                     </span>
                   </div>
 
-                  <ProgressBar value={checked.length} max={phase.milestones.length} className="mb-4" />
+                  <ProgressBar value={checked.length} max={phase.milestones.length} className="mb-4" size="sm" />
 
-                  <div className="space-y-2">
+                  <div className="space-y-1">
                     {phase.milestones.map((m) => (
-                      <button
+                      <motion.button
                         key={m.id}
+                        whileTap={{ scale: 0.98 }}
                         onClick={() => toggleRoadmapCheck(m.id)}
-                        className="flex items-center gap-3 w-full text-left p-2 rounded-lg hover:bg-border/10 transition-colors"
+                        className="flex items-center gap-3 w-full text-left p-2.5 rounded-xl hover:bg-white/5 transition-all duration-200 group btn-press"
                       >
                         {roadmapChecks[m.id] ? (
-                          <Check size={18} className="text-green-500 shrink-0" />
+                          <motion.div
+                            initial={{ scale: 0 }}
+                            animate={{ scale: 1 }}
+                            transition={{ type: "spring", damping: 15 }}
+                          >
+                            <Check size={18} className="text-green-400 shrink-0" />
+                          </motion.div>
                         ) : (
-                          <Circle size={18} className="text-text-muted shrink-0" />
+                          <Circle size={18} className="text-text-muted shrink-0 group-hover:text-text-secondary transition-colors" />
                         )}
                         <span
-                          className={`text-sm ${
-                            roadmapChecks[m.id] ? "line-through text-text-muted" : ""
+                          className={`text-sm transition-all duration-200 ${
+                            roadmapChecks[m.id] ? "line-through text-text-muted" : "group-hover:text-text-primary"
                           }`}
                         >
                           {m.label}
                         </span>
-                      </button>
+                      </motion.button>
                     ))}
                   </div>
                 </Card>
               </motion.div>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </motion.div>
   );

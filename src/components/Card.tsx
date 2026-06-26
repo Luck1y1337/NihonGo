@@ -5,19 +5,19 @@ type Props = {
   children: ReactNode;
   className?: string;
   onClick?: () => void;
+  glow?: boolean;
+  gradient?: string;
 };
 
-export function Card({ children, className = "", onClick }: Props) {
+export function Card({ children, className = "", onClick, glow, gradient }: Props) {
   const isDark = useUserStore((s) => s.theme) === "dark";
 
   return (
     <div
       onClick={onClick}
-      className={`rounded-2xl p-5 transition-colors ${
-        isDark
-          ? "bg-bg-card hover:bg-bg-card-hover"
-          : "bg-bg-card-light hover:bg-bg-card-hover-light shadow-sm"
-      } ${onClick ? "cursor-pointer" : ""} ${className}`}
+      className={`glass rounded-2xl p-5 transition-all duration-300 hover-lift ${
+        glow ? (isDark ? "glow-accent-sm" : "shadow-md") : ""
+      } ${onClick ? "cursor-pointer" : ""} ${gradient ?? ""} ${className}`}
     >
       {children}
     </div>
