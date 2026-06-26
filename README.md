@@ -65,7 +65,7 @@ Icons           Lucide React
 
 ```bash
 # Clone
-git clone https://github.com/Luck1y1337/nihongo-roadmap.git
+git clone https://github.com/Luck1y1337/NihonGo.git
 cd nihongo-roadmap
 
 # Install
@@ -91,14 +91,14 @@ npm run preview   # Preview production build locally
 Push to GitHub → connect the repo in [Netlify](https://app.netlify.com).  
 Config is included via `netlify.toml` — build command, output dir, and SPA redirects are pre-configured.
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Luck1y1337/nihongo-roadmap)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Luck1y1337/NihonGo)
 
 ### Deploy to Vercel
 
 Import the repo in [Vercel](https://vercel.com/new).  
 Config is included via `vercel.json` — SPA rewrites are pre-configured.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Luck1y1337/nihongo-roadmap)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Luck1y1337/NihonGo)
 
 ---
 
