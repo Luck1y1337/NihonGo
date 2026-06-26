@@ -163,5 +163,5 @@ src/
 ---
 
 <p align="center">
-  Made with ❤️ by <b>Luck1y</b> — Uzbekistan, 2026
+  Made with ❤️ by <b>Luck1y</b> 
 </p>
