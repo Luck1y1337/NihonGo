@@ -1,0 +1,135 @@
+{
+  "app": { "name": "NihonGo Roadmap" },
+  "nav": {
+    "dashboard": "Bosh sahifa",
+    "roadmap": "Yo'l xaritasi",
+    "kana": "Kana",
+    "kanji": "Kanji",
+    "vocab": "Lug'at",
+    "grammar": "Grammatika",
+    "review": "Takrorlash",
+    "quiz": "Test",
+    "stats": "Statistika",
+    "settings": "Sozlamalar",
+    "about": "Ilova haqida"
+  },
+  "dashboard": {
+    "greeting": "Xush kelibsiz, {{name}}!",
+    "streak": "Kunlik seriya",
+    "level": "Daraja {{level}}",
+    "todaysTasks": "Bugungi vazifalar",
+    "cardsDue": "{{count}} ta karta takrorlash uchun",
+    "minutesGoal": "{{minutes}} daqiqa kunlik maqsad",
+    "continueLearn": "O'rganishni davom ettirish",
+    "phraseOfDay": "Kun ibrati"
+  },
+  "roadmap": {
+    "title": "3 yillik yo'l xaritasi",
+    "phase1": "Bosqich 1 — Asoslar",
+    "phase1Desc": "1–3 oylar: Hiragana, Katakana, ~100 ta asosiy so'z",
+    "phase2": "Bosqich 2 — JLPT N5",
+    "phase2Desc": "4–9 oylar: ~800 so'z, ~100 kanji, asosiy grammatika",
+    "phase3": "Bosqich 3 — JLPT N4",
+    "phase3Desc": "10–18 oylar: ~1500 so'z, ~300 kanji, o'rta daraja grammatika",
+    "phase4": "Bosqich 4 — JLPT N3 → N2",
+    "phase4Desc": "19–36 oylar: ~6000 so'z, ~1000 kanji, EJU tayyorgarlik"
+  },
+  "kana": {
+    "title": "Kana trenajyori",
+    "hiragana": "Hiragana",
+    "katakana": "Katakana",
+    "quiz": "Test rejimi",
+    "typeRomaji": "Romajini yozing",
+    "correct": "To'g'ri!",
+    "incorrect": "Noto'g'ri",
+    "mastered": "O'zlashtirildi",
+    "accuracy": "Aniqlik"
+  },
+  "kanji": {
+    "title": "Kanji brauzeri",
+    "onyomi": "On'yomi",
+    "kunyomi": "Kun'yomi",
+    "meaning": "Ma'no",
+    "examples": "Misollar",
+    "addToSrs": "SRS ga qo'shish"
+  },
+  "vocab": {
+    "title": "Lug'at",
+    "studyDeck": "Dastani o'rganish",
+    "topics": "Mavzular",
+    "word": "So'z",
+    "reading": "O'qilishi",
+    "meaning": "Ma'nosi"
+  },
+  "grammar": {
+    "title": "Grammatika darslari",
+    "lesson": "Dars"
+  },
+  "review": {
+    "title": "SRS takrorlash",
+    "noCards": "Takrorlash uchun karta yo'q! Ajoyib!",
+    "showAnswer": "Javobni ko'rsatish",
+    "again": "Qayta",
+    "hard": "Qiyin",
+    "good": "Yaxshi",
+    "easy": "Oson",
+    "remaining": "{{count}} ta qoldi"
+  },
+  "quiz": {
+    "title": "Test rejimi",
+    "start": "Testni boshlash",
+    "question": "Savol {{current}} / {{total}}",
+    "score": "Natija",
+    "accuracy": "Aniqlik",
+    "timeTaken": "Sarflangan vaqt",
+    "xpEarned": "Olingan XP",
+    "tryAgain": "Qayta urinish",
+    "modes": {
+      "kanaRecognition": "Kana tanish",
+      "kanaTyping": "Kana → Romaji",
+      "vocabEnJp": "Lug'at EN → JP",
+      "vocabJpEn": "Lug'at JP → EN",
+      "kanjiMeaning": "Kanji ma'nosi"
+    }
+  },
+  "stats": {
+    "title": "Statistika",
+    "xpOverTime": "Vaqt bo'yicha XP",
+    "studyTime": "Bu haftadagi o'qish vaqti",
+    "cardsByStatus": "Holatlar bo'yicha kartalar",
+    "totalWords": "O'rganilgan so'zlar",
+    "totalKanji": "O'rganilgan kanji",
+    "daysActive": "Faol kunlar",
+    "longestStreak": "Eng uzun seriya"
+  },
+  "settings": {
+    "title": "Sozlamalar",
+    "name": "Ism",
+    "theme": "Mavzu",
+    "dark": "Qorong'u",
+    "light": "Yorug'",
+    "language": "Til",
+    "dailyGoal": "Kunlik maqsad (daqiqalar)",
+    "exportData": "Ma'lumotlarni eksport qilish",
+    "importData": "Ma'lumotlarni import qilish",
+    "resetAll": "Barcha progressni tiklash",
+    "resetConfirm": "Ishonchingiz komilmi? Buni qaytarib bo'lmaydi."
+  },
+  "about": {
+    "title": "NihonGo Roadmap haqida",
+    "description": "Yapon tilini noldan JLPT N2 gacha 3 yilda o'rganish uchun shaxsiy panel."
+  },
+  "common": {
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "confirm": "Tasdiqlash",
+    "close": "Yopish",
+    "back": "Orqaga",
+    "next": "Keyingi",
+    "loading": "Yuklanmoqda...",
+    "new": "Yangi",
+    "learning": "O'rganilmoqda",
+    "reviewing": "Takrorlanmoqda",
+    "mastered": "O'zlashtirildi"
+  }
+}

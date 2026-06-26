@@ -1,0 +1,135 @@
+{
+  "app": { "name": "NihonGo Roadmap" },
+  "nav": {
+    "dashboard": "Главная",
+    "roadmap": "Дорожная карта",
+    "kana": "Кана",
+    "kanji": "Кандзи",
+    "vocab": "Словарь",
+    "grammar": "Грамматика",
+    "review": "Повторение",
+    "quiz": "Тест",
+    "stats": "Статистика",
+    "settings": "Настройки",
+    "about": "О приложении"
+  },
+  "dashboard": {
+    "greeting": "С возвращением, {{name}}!",
+    "streak": "Дней подряд",
+    "level": "Уровень {{level}}",
+    "todaysTasks": "Задания на сегодня",
+    "cardsDue": "{{count}} карточек на повторение",
+    "minutesGoal": "{{minutes}} мин. дневная цель",
+    "continueLearn": "Продолжить обучение",
+    "phraseOfDay": "Фраза дня"
+  },
+  "roadmap": {
+    "title": "3-летняя дорожная карта",
+    "phase1": "Фаза 1 — Основы",
+    "phase1Desc": "Месяцы 1–3: Хирагана, Катакана, ~100 слов",
+    "phase2": "Фаза 2 — JLPT N5",
+    "phase2Desc": "Месяцы 4–9: ~800 слов, ~100 кандзи, базовая грамматика",
+    "phase3": "Фаза 3 — JLPT N4",
+    "phase3Desc": "Месяцы 10–18: ~1500 слов, ~300 кандзи, грамматика среднего уровня",
+    "phase4": "Фаза 4 — JLPT N3 → N2",
+    "phase4Desc": "Месяцы 19–36: ~6000 слов, ~1000 кандзи, подготовка к EJU"
+  },
+  "kana": {
+    "title": "Тренажёр каны",
+    "hiragana": "Хирагана",
+    "katakana": "Катакана",
+    "quiz": "Режим теста",
+    "typeRomaji": "Введите ромадзи",
+    "correct": "Правильно!",
+    "incorrect": "Неправильно",
+    "mastered": "Освоено",
+    "accuracy": "Точность"
+  },
+  "kanji": {
+    "title": "Браузер кандзи",
+    "onyomi": "Онъёми",
+    "kunyomi": "Кунъёми",
+    "meaning": "Значение",
+    "examples": "Примеры",
+    "addToSrs": "Добавить в SRS"
+  },
+  "vocab": {
+    "title": "Словарь",
+    "studyDeck": "Изучить колоду",
+    "topics": "Темы",
+    "word": "Слово",
+    "reading": "Чтение",
+    "meaning": "Значение"
+  },
+  "grammar": {
+    "title": "Уроки грамматики",
+    "lesson": "Урок"
+  },
+  "review": {
+    "title": "Повторение SRS",
+    "noCards": "Нет карточек на повторение! Отличная работа!",
+    "showAnswer": "Показать ответ",
+    "again": "Снова",
+    "hard": "Сложно",
+    "good": "Хорошо",
+    "easy": "Легко",
+    "remaining": "Осталось: {{count}}"
+  },
+  "quiz": {
+    "title": "Режим теста",
+    "start": "Начать тест",
+    "question": "Вопрос {{current}} из {{total}}",
+    "score": "Результат",
+    "accuracy": "Точность",
+    "timeTaken": "Время",
+    "xpEarned": "Получено XP",
+    "tryAgain": "Попробовать снова",
+    "modes": {
+      "kanaRecognition": "Распознавание каны",
+      "kanaTyping": "Кана → Ромадзи",
+      "vocabEnJp": "Словарь EN → JP",
+      "vocabJpEn": "Словарь JP → EN",
+      "kanjiMeaning": "Значение кандзи"
+    }
+  },
+  "stats": {
+    "title": "Статистика",
+    "xpOverTime": "XP за период",
+    "studyTime": "Время учёбы на этой неделе",
+    "cardsByStatus": "Карточки по статусу",
+    "totalWords": "Выучено слов",
+    "totalKanji": "Выучено кандзи",
+    "daysActive": "Дней активности",
+    "longestStreak": "Лучшая серия"
+  },
+  "settings": {
+    "title": "Настройки",
+    "name": "Имя",
+    "theme": "Тема",
+    "dark": "Тёмная",
+    "light": "Светлая",
+    "language": "Язык",
+    "dailyGoal": "Дневная цель (минуты)",
+    "exportData": "Экспорт данных",
+    "importData": "Импорт данных",
+    "resetAll": "Сбросить весь прогресс",
+    "resetConfirm": "Вы уверены? Это нельзя отменить."
+  },
+  "about": {
+    "title": "О NihonGo Roadmap",
+    "description": "Персональная панель для изучения японского языка с нуля до JLPT N2 за 3 года."
+  },
+  "common": {
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "confirm": "Подтвердить",
+    "close": "Закрыть",
+    "back": "Назад",
+    "next": "Далее",
+    "loading": "Загрузка...",
+    "new": "Новые",
+    "learning": "Изучаются",
+    "reviewing": "Повторяются",
+    "mastered": "Освоены"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "app": { "name": "NihonGo Roadmap" },
+  "nav": {
+    "dashboard": "Dashboard",
+    "roadmap": "Roadmap",
+    "kana": "Kana",
+    "kanji": "Kanji",
+    "vocab": "Vocabulary",
+    "grammar": "Grammar",
+    "review": "Review",
+    "quiz": "Quiz",
+    "stats": "Statistics",
+    "settings": "Settings",
+    "about": "About"
+  },
+  "dashboard": {
+    "greeting": "Welcome back, {{name}}!",
+    "streak": "Day Streak",
+    "level": "Level {{level}}",
+    "todaysTasks": "Today's Tasks",
+    "cardsDue": "{{count}} cards due for review",
+    "minutesGoal": "{{minutes}} min daily goal",
+    "continueLearn": "Continue Learning",
+    "phraseOfDay": "Phrase of the Day"
+  },
+  "roadmap": {
+    "title": "3-Year Roadmap",
+    "phase1": "Phase 1 — Foundations",
+    "phase1Desc": "Months 1–3: Hiragana, Katakana, ~100 basic words",
+    "phase2": "Phase 2 — JLPT N5",
+    "phase2Desc": "Months 4–9: ~800 words, ~100 kanji, basic grammar",
+    "phase3": "Phase 3 — JLPT N4",
+    "phase3Desc": "Months 10–18: ~1,500 words, ~300 kanji, intermediate grammar",
+    "phase4": "Phase 4 — JLPT N3 → N2",
+    "phase4Desc": "Months 19–36: ~6,000 words, ~1,000 kanji, EJU prep"
+  },
+  "kana": {
+    "title": "Kana Trainer",
+    "hiragana": "Hiragana",
+    "katakana": "Katakana",
+    "quiz": "Quiz Mode",
+    "typeRomaji": "Type the romaji",
+    "correct": "Correct!",
+    "incorrect": "Incorrect",
+    "mastered": "Mastered",
+    "accuracy": "Accuracy"
+  },
+  "kanji": {
+    "title": "Kanji Browser",
+    "onyomi": "On'yomi",
+    "kunyomi": "Kun'yomi",
+    "meaning": "Meaning",
+    "examples": "Examples",
+    "addToSrs": "Add to SRS"
+  },
+  "vocab": {
+    "title": "Vocabulary",
+    "studyDeck": "Study Deck",
+    "topics": "Topics",
+    "word": "Word",
+    "reading": "Reading",
+    "meaning": "Meaning"
+  },
+  "grammar": {
+    "title": "Grammar Lessons",
+    "lesson": "Lesson"
+  },
+  "review": {
+    "title": "SRS Review",
+    "noCards": "No cards due for review! Great job!",
+    "showAnswer": "Show Answer",
+    "again": "Again",
+    "hard": "Hard",
+    "good": "Good",
+    "easy": "Easy",
+    "remaining": "{{count}} remaining"
+  },
+  "quiz": {
+    "title": "Quiz Mode",
+    "start": "Start Quiz",
+    "question": "Question {{current}} of {{total}}",
+    "score": "Score",
+    "accuracy": "Accuracy",
+    "timeTaken": "Time Taken",
+    "xpEarned": "XP Earned",
+    "tryAgain": "Try Again",
+    "modes": {
+      "kanaRecognition": "Kana Recognition",
+      "kanaTyping": "Kana → Romaji",
+      "vocabEnJp": "Vocab EN → JP",
+      "vocabJpEn": "Vocab JP → EN",
+      "kanjiMeaning": "Kanji Meaning"
+    }
+  },
+  "stats": {
+    "title": "Statistics",
+    "xpOverTime": "XP Over Time",
+    "studyTime": "Study Time This Week",
+    "cardsByStatus": "Cards by Status",
+    "totalWords": "Words Learned",
+    "totalKanji": "Kanji Learned",
+    "daysActive": "Days Active",
+    "longestStreak": "Longest Streak"
+  },
+  "settings": {
+    "title": "Settings",
+    "name": "Name",
+    "theme": "Theme",
+    "dark": "Dark",
+    "light": "Light",
+    "language": "Language",
+    "dailyGoal": "Daily Goal (minutes)",
+    "exportData": "Export Data",
+    "importData": "Import Data",
+    "resetAll": "Reset All Progress",
+    "resetConfirm": "Are you sure? This cannot be undone."
+  },
+  "about": {
+    "title": "About NihonGo Roadmap",
+    "description": "A personal Japanese learning dashboard designed to take you from zero to JLPT N2 in 3 years."
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "loading": "Loading...",
+    "new": "New",
+    "learning": "Learning",
+    "reviewing": "Reviewing",
+    "mastered": "Mastered"
+  }
+}
