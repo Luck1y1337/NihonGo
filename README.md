@@ -9,6 +9,11 @@
 </p>
 
 <p align="center">
+  <a href="https://app-nihongo.netlify.app/"><img src="https://img.shields.io/badge/%E2%96%B6%20Live%20Demo-app--nihongo.netlify.app-e63946?style=for-the-badge" alt="Live Demo" /></a>
+</p>
+
+<p align="center">
+  <a href="https://app-nihongo.netlify.app/"><img src="https://img.shields.io/badge/demo-online-brightgreen" alt="Live Demo" /></a>
   <a href="https://github.com/Luck1y1337/NihonGo/actions/workflows/ci.yml"><img src="https://github.com/Luck1y1337/NihonGo/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" alt="React" />
   <img src="https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
