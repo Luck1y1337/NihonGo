@@ -9,12 +9,14 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Luck1y1337/NihonGo/actions/workflows/ci.yml"><img src="https://github.com/Luck1y1337/NihonGo/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" alt="React" />
   <img src="https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white" alt="Vite" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind" />
   <img src="https://img.shields.io/badge/Framer_Motion-12-FF0055?logo=framer&logoColor=white" alt="Framer Motion" />
   <img src="https://img.shields.io/badge/Offline-First-22c55e" alt="Offline First" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
 </p>
 
 ---
@@ -162,6 +164,23 @@ src/
 
 ---
 
+## Security & Privacy
+
+- **No backend, no accounts, no telemetry** — the app makes **zero network calls** at runtime.
+- **Your data stays on your device** — progress lives in `localStorage`, and SRS cards live in the browser's IndexedDB (via Dexie). Nothing is ever uploaded.
+- **No secrets in the repo** — there are no API keys or credentials; the project needs no environment variables to build or run.
+- **Own your data** — export a full JSON backup and restore it any time from the Settings page.
+
+Found a security issue? Please open a [private security advisory](https://github.com/Luck1y1337/NihonGo/security/advisories/new) rather than a public issue.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE) © 2026 [Luck1y](https://github.com/Luck1y1337).
+
+---
+
 <p align="center">
-  Made with ❤️ by <b>Luck1y</b> 
+  Made with ❤️ by <a href="https://github.com/Luck1y1337"><b>Luck1y</b></a>
 </p>
